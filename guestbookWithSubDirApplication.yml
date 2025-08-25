@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: guestbook-with-sub-dir
+  namespace: argocd
+spec:
+  destination:
+    namespace: guestbook 
+    server: "https://kubernetes.default.svc"
+  project: default 
+
+  source:
+    path: guestbook-with-sub-directories
+    repoURL: "https://github.com/muhdy9ted/argocd-example-apps.git"
+    targetRevision: master
+    directory:
+      recurse: true
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true

@@ -1,0 +1,26 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: guestbook-kustomize
+  namespace: argocd
+spec:
+  destination:
+    namespace: guestbook-kustomize 
+    server: "https://kubernetes.default.svc"
+  project: default 
+
+  source:
+    path: kustomize-guestbook
+    repoURL: "https://github.com/muhdy9ted/argocd-example-apps.git"
+    targetRevision: master
+    kustomize:
+      namePrefix: staging-
+      commonLabels:
+        app: demo
+  syncPolicy:
+    # automated: {} # this turns on auto syncing
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

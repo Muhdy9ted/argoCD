@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: helm-app
+  namespace: argocd 
+spec:
+  destination:
+    namespace: helm-app 
+    server: "https://kubernetes.default.svc"
+  project: default 
+  source: # this is the declaration for using git repo 
+    path: helm-guestbook
+    repoURL: "https://github.com/muhdy9ted/argocd-example-apps.git"
+    targetRevision: master 
+    helm:
+      releaseName: guestbook-helm-app
+  # source: # this is the declaration for using helm repo 
+  #   chart: helm-guestbook
+  #   repoURL: "https://bitnami-labs.github.io/muhdy9ted/argocd-example-apps.git"
+  #   targetRevision: 1.16.1 # this refer to chart version
+  #   helm:
+  #     releaseName: guestbook-helm-app
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
